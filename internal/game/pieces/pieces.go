@@ -1,17 +1,20 @@
 package pieces
 
 type Piece interface {
-	SetUpPieces() // This gonna set all things needed
-	Coordinate()
+	SetUpPiece() // This gonna set all things needed
 	Moves() []Coordinate
 	IsKing() bool
 	CanCastle() bool
-	IsAlive() bool
 }
 
 type Coordinate struct {
 	X int
 	Y int
+}
+
+type Move struct {
+	To          Coordinate
+	IsCapturing bool
 }
 
 func setCoordinate(x, y int) Coordinate {
@@ -21,14 +24,42 @@ func setCoordinate(x, y int) Coordinate {
 	}
 }
 
+type King struct {
+	IsWhite  bool
+	Location Coordinate
+	IsAlive  bool
+	HasMove  bool
+}
+
+type Queen struct {
+	IsWhite  bool
+	Location Coordinate
+	IsAlive  bool
+}
+
+func (q Queen) IsKing() bool { return false }
+
+func (q Queen) CanCastle() bool { return false }
+
 type Knight struct {
-	IsWhite       bool
-	IsRightKnight bool
-	Moves
+	IsWhite  bool
+	Location Coordinate
+	IsAlive  bool
+}
+
+func (k Knight) SetUpPiece(position Coordinate, isWhite bool) {
+	k.IsAlive = true
+	k.IsWhite = isWhite
+	k.Location = position
 }
 
 func (k Knight) Moves() []Coordinate {
 	var coordinates []Coordinate
-	coordinates = append(coordinates, setCoordinate())
+	knightCoordinate := k.Location
+
 	return coordinates
 }
+
+func (k Knight) IsKing() bool { return false }
+
+func (k Knight) CanCastle() bool { return false }

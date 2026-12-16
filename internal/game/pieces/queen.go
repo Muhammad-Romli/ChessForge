@@ -2,18 +2,20 @@ package pieces
 
 type Queen struct {
 	IsWhite  bool
-	Location Coordinate
+	Location Position
 	IsAlive  bool
 }
 
-func (q *Queen) SetUpPiece(position Coordinate, isWhite bool) {
-	q.IsAlive = true
-	q.IsWhite = isWhite
-	q.Location = position
+func NewQueen(position Position, isWhite bool) *Queen {
+	return &Queen{
+		IsAlive:  true,
+		IsWhite:  isWhite,
+		Location: position,
+	}
 }
 
-func (q *Queen) Moves() []Coordinate {
-	var queenMoves []Coordinate
+func (q *Queen) Moves() []Position {
+	var queenMoves []Position
 	straightMove := slideStraight(q.Location)
 	diagonalMove := slideDiagonal(q.Location)
 	queenMoves = append(queenMoves, straightMove...)

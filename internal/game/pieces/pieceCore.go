@@ -3,48 +3,53 @@ package pieces
 import "github.com/Muhammad-Romli/ChessForge/internal/game/board"
 
 type Piece interface {
-	SetUpPiece() // This gonna set all things needed
-	Moves() []Coordinate
+	Moves() []Position
 	IsKing() bool
 	CanCastle() bool
 }
 
-type Coordinate struct {
-	X int
-	Y int
+type Board interface {
+	InBounds(p Position) bool
+	PieceAt(p Position) (Piece, bool)
+	Size() int
+}
+
+type Position struct {
+	Row    int
+	Column int
 }
 
 type Move struct {
-	To          Coordinate
+	To          Position
 	IsCapturing bool
 }
 
-func setCoordinate(x, y int) Coordinate {
-	return Coordinate{
-		X: x,
-		Y: y,
+func setCoordinate(x, y int) Position {
+	return Position{
+		Row:    x,
+		Column: y,
 	}
 }
 
-func slideDiagonal(location Coordinate) []Coordinate {
-	var pieceMoves []Coordinate
+func slideDiagonal(location Position) []Position {
+	var pieceMoves []Position
 	for n := range board.BoardSize {
-		pieceMoves = append(pieceMoves, setCoordinate(location.X-n, location.Y-n))
-		pieceMoves = append(pieceMoves, setCoordinate(location.X-n, location.Y+n))
-		pieceMoves = append(pieceMoves, setCoordinate(location.X+n, location.Y-n))
-		pieceMoves = append(pieceMoves, setCoordinate(location.X+n, location.Y+n))
+		pieceMoves = append(pieceMoves, setCoordinate(location.Row-n, location.Column-n))
+		pieceMoves = append(pieceMoves, setCoordinate(location.Row-n, location.Column+n))
+		pieceMoves = append(pieceMoves, setCoordinate(location.Row+n, location.Column-n))
+		pieceMoves = append(pieceMoves, setCoordinate(location.Row+n, location.Column+n))
 	}
 	return pieceMoves
 }
 
-func slideStraight(location Coordinate) []Coordinate {
-	var pieceMoves []Coordinate
+func slideStraight(location Position) []Position {
+	var pieceMoves []Position
 	for n := range board.BoardSize {
-		if n != location.Y {
-			pieceMoves = append(pieceMoves, setCoordinate(location.X, n))
+		if n != location.Column {
+			pieceMoves = append(pieceMoves, setCoordinate(location.Row, n))
 		}
-		if n != location.X {
-			pieceMoves = append(pieceMoves, setCoordinate(n, location.Y))
+		if n != location.Row {
+			pieceMoves = append(pieceMoves, setCoordinate(n, location.Column))
 		}
 	}
 	return pieceMoves

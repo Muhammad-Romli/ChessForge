@@ -2,18 +2,20 @@ package pieces
 
 type Rook struct {
 	IsWhite  bool
-	Location Coordinate
+	Location Position
 	IsAlive  bool
 }
 
-func (q *Rook) SetUpPiece(position Coordinate, isWhite bool) {
-	q.IsAlive = true
-	q.IsWhite = isWhite
-	q.Location = position
+func NewRook(position Position, isWhite bool) *Rook {
+	return &Rook{
+		IsAlive:  true,
+		IsWhite:  isWhite,
+		Location: position,
+	}
 }
 
-func (q *Rook) Moves() []Coordinate {
-	var RookMoves []Coordinate
+func (q *Rook) Moves() []Position {
+	var RookMoves []Position
 	straightMove := slideStraight(q.Location)
 	RookMoves = append(RookMoves, straightMove...)
 	return RookMoves

@@ -1,10 +1,12 @@
-package game
+package board
 
-import "github.com/Muhammad-Ronli/chessforge/internal/pieces"
+import "github.com/Muhammad-Romli/ChessForge/internal/game/pieces"
 
 type Board [8][8]pieces.Piece
 
-func setUp() {
-	instanceBoard := Board{}
+var BoardSize = 8
 
+func setUp() Board {
+	instanceBoard := Board{}
+	return instanceBoard
 }

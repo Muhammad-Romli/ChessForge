@@ -2,28 +2,28 @@ package pieces
 
 type Knight struct {
 	IsWhite  bool
-	Location Coordinate
+	Location Position
 	IsAlive  bool
 }
 
-var knightOffsets = []Coordinate{
-	{X: 1, Y: 2}, {X: 2, Y: 1},
-	{X: 2, Y: -1}, {X: 1, Y: -2},
-	{X: -1, Y: -2}, {X: -2, Y: -1},
-	{X: -2, Y: 1}, {X: -1, Y: 2},
+var knightOffsets = []Position{
+	{Row: 1, Column: 2}, {Row: 2, Column: 1},
+	{Row: 2, Column: -1}, {Row: 1, Column: -2},
+	{Row: -1, Column: -2}, {Row: -2, Column: -1},
+	{Row: -2, Column: 1}, {Row: -1, Column: 2},
 }
 
-func (k *Knight) SetUpPiece(position Coordinate, isWhite bool) {
+func (k *Knight) SetUpPiece(position Position, isWhite bool) {
 	k.IsAlive = true
 	k.IsWhite = isWhite
 	k.Location = position
 }
 
-func (k *Knight) Moves() []Coordinate {
-	var knightMoves []Coordinate
+func (k *Knight) Moves() []Position {
+	var knightMoves []Position
 	for _, move := range knightOffsets {
-		newX := k.Location.X + move.X
-		newY := k.Location.Y + move.Y
+		newX := k.Location.Row + move.Row
+		newY := k.Location.Column + move.Column
 		newCoordinate := setCoordinate(newX, newY)
 		knightMoves = append(knightMoves, newCoordinate)
 	}

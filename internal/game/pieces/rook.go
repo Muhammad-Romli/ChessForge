@@ -14,13 +14,13 @@ func NewRook(position Position, isWhite bool) *Rook {
 	}
 }
 
-func (q *Rook) Moves() []Position {
+func (r *Rook) Moves() []Position {
 	var RookMoves []Position
-	straightMove := slideStraight(q.Location)
+	straightMove := slideStraight(r.Location)
 	RookMoves = append(RookMoves, straightMove...)
 	return RookMoves
 }
 
-func (q *Rook) IsKing() bool { return false }
+func (r *Rook) IsKing() bool { return false }
 
-func (q *Rook) CanCastle() bool { return false }
+func (r *Rook) CanCastle() bool { return false }

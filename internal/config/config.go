@@ -4,6 +4,7 @@ import (
 	"uuid"
 
 	"github.com/Muhammad-Romli/ChessForge/internal/game/board"
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
@@ -17,4 +18,7 @@ type GameConfig struct {
 	Turn  bool
 }
 
-func newConfig()
+func newConfig() {
+	godotenv.Load()
+
+}

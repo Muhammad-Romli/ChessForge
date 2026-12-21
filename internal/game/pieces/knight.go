@@ -19,12 +19,15 @@ func (k *Knight) SetUpPiece(position Position, isWhite bool) {
 	k.Location = position
 }
 
-func (k *Knight) Moves() []Position {
+func (k *Knight) Moves(board BoardView) []Position {
 	var knightMoves []Position
 	for _, move := range knightOffsets {
 		newX := k.Location.Row + move.Row
 		newY := k.Location.Column + move.Column
 		newCoordinate := setCoordinate(newX, newY)
+		if !board.InBounds(newCoordinate) {
+			continue
+		}
 		knightMoves = append(knightMoves, newCoordinate)
 	}
 	return knightMoves

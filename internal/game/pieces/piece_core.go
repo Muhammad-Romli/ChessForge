@@ -8,7 +8,7 @@ type Piece interface {
 	CanCastle() bool
 }
 
-type Board interface {
+type BoardView interface {
 	InBounds(p Position) bool
 	PieceAt(p Position) (Piece, bool)
 	Size() int

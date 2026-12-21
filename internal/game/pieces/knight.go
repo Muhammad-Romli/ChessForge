@@ -24,7 +24,7 @@ func (k *Knight) Moves(board BoardView) []Position {
 	for _, move := range knightOffsets {
 		newX := k.Location.Row + move.Row
 		newY := k.Location.Column + move.Column
-		newCoordinate := setCoordinate(newX, newY)
+		newCoordinate := newPosition(newX, newY)
 		if !board.InBounds(newCoordinate) {
 			continue
 		}

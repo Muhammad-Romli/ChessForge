@@ -1,6 +1,11 @@
 package main
 
+import (
+	"github.com/Muhammad-Romli/ChessForge/internal/game/board"
+	"github.com/Muhammad-Romli/ChessForge/internal/game/pieces"
+)
+
 func main() {
-	board
-	pieces
+	board := board.New()
+	pieces.Piece
 }

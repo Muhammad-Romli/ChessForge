@@ -24,7 +24,7 @@ type Move struct {
 	IsCapturing bool
 }
 
-func setCoordinate(x, y int) Position {
+func newPosition(x, y int) Position {
 	return Position{
 		Row:    x,
 		Column: y,
@@ -34,10 +34,10 @@ func setCoordinate(x, y int) Position {
 func slideDiagonal(location Position) []Position {
 	var pieceMoves []Position
 	for n := range board.BoardSize {
-		pieceMoves = append(pieceMoves, setCoordinate(location.Row-n, location.Column-n))
-		pieceMoves = append(pieceMoves, setCoordinate(location.Row-n, location.Column+n))
-		pieceMoves = append(pieceMoves, setCoordinate(location.Row+n, location.Column-n))
-		pieceMoves = append(pieceMoves, setCoordinate(location.Row+n, location.Column+n))
+		pieceMoves = append(pieceMoves, newPosition(location.Row-n, location.Column-n))
+		pieceMoves = append(pieceMoves, newPosition(location.Row-n, location.Column+n))
+		pieceMoves = append(pieceMoves, newPosition(location.Row+n, location.Column-n))
+		pieceMoves = append(pieceMoves, newPosition(location.Row+n, location.Column+n))
 	}
 	return pieceMoves
 }
@@ -46,10 +46,10 @@ func slideStraight(location Position) []Position {
 	var pieceMoves []Position
 	for n := range board.BoardSize {
 		if n != location.Column {
-			pieceMoves = append(pieceMoves, setCoordinate(location.Row, n))
+			pieceMoves = append(pieceMoves, newPosition(location.Row, n))
 		}
 		if n != location.Row {
-			pieceMoves = append(pieceMoves, setCoordinate(n, location.Column))
+			pieceMoves = append(pieceMoves, newPosition(n, location.Column))
 		}
 	}
 	return pieceMoves

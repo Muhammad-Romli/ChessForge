@@ -22,26 +22,54 @@ func (p *Pawn) Moves(board BoardView) []Position {
 	var pawnMoves []Position
 	row := p.Location.Row
 	column := p.Location.Column
-	if board.InBounds(newCoordinate(row, column+1)) {
+	if board.InBounds(newCoordinate(row, column+1)) { // I don't know if this necessary, because supposedly the pawn would promote at this point
 		pawnMoves = append(pawnMoves, newPosition(row, column+1))
-	}
-	attackingMove1 := newPosition(row+1, column+1)
-	attackingMove2 := newPosition(row-1, column+1)
-	_, validAttackingMove1 := board.PieceAt(attackingMove1)
-	_, validAttackingMove2 := board.PieceAt(attackingMove2)
-	if validAttackingMove1 { // We don't need InBounds check because the condition is that there need to be piece there
-		pawnMoves = append(pawnMoves, attackingMove1)
-	}
-	if validAttackingMove2 {
-		pawnMoves = append(pawnMoves, attackingMove2)
 	}
 
 	return pawnMoves
 }
 
-func (p *Pawn) enPassant(board BoardView, selfPosition Position) bool {
-	if board.PieceAt(newPosition(selfPosition.Row))
+func (p *Pawn) enPassant(board BoardView, selfPosition Position, pawnMoves []Position, side string) bool {
+	enemyPos := Position{}
+	if side == "right" {
+		enemyPos = newPosition(selfPosition.Row+1, selfPosition.Column)
+	}
+	if side == "left" {
+		enemyPos = newPosition(selfPosition.Row-1, selfPosition.Column)
+	}
+	_, validAttackingMove := board.PieceAt(enemyPos)
+	if validAttackingMove {
+		pawnMoves = append(pawnMoves, validAttackingMove)
+	}
+	p.HasMove = true
 }
+
+func (p *Pawn) enPassant(board BoardView, selfPosition Position, pawnMoves []Position, side string) bool {
+	enemyPos := Position{}
+	if side == "right" {
+		enemyPos = newPosition(selfPosition.Row+1, selfPosition.Column)
+	}
+	if side == "left" {
+		enemyPos = newPosition(selfPosition.Row-1, selfPosition.Column)
+	}
+	piece, ok := board.PieceAt(enemyPos)
+	if !ok { return false }
+	pawn, ok := piece.(Pawn)
+	if !ok { return false }
+	if pawn.RecentDoubleStep {
+		if side == "right" {
+			pawnMoves = append(pawnMoves+1, selfPosition.Column+1)
+		}
+		if side == "left" {
+			pawnMoves = append(pawnMoves-1, selfPosition.Column+1)
+		}
+		
+		
+	}
+	return true
+}
+
+func ()
 
 func (p *Pawn) IsKing() bool { return false }
 

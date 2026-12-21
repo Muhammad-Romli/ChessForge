@@ -54,3 +54,7 @@ func slideStraight(location Position) []Position {
 	}
 	return pieceMoves
 }
+
+func deletePiece(board BoardView, piece Piece, pos Position) {
+	piece.
+}

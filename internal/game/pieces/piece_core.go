@@ -1,7 +1,5 @@
 package pieces
 
-import "github.com/Muhammad-Romli/ChessForge/internal/game/board"
-
 type Piece interface {
 	Moves() []Position
 	IsKing() bool
@@ -31,9 +29,9 @@ func newPosition(x, y int) Position {
 	}
 }
 
-func slideDiagonal(location Position) []Position {
+func slideDiagonal(location Position, board BoardView) []Position {
 	var pieceMoves []Position
-	for n := range board.BoardSize {
+	for n := range board.Size() {
 		pieceMoves = append(pieceMoves, newPosition(location.Row-n, location.Column-n))
 		pieceMoves = append(pieceMoves, newPosition(location.Row-n, location.Column+n))
 		pieceMoves = append(pieceMoves, newPosition(location.Row+n, location.Column-n))
@@ -42,9 +40,9 @@ func slideDiagonal(location Position) []Position {
 	return pieceMoves
 }
 
-func slideStraight(location Position) []Position {
+func slideStraight(location Position, board BoardView) []Position {
 	var pieceMoves []Position
-	for n := range board.BoardSize {
+	for n := range board.Size() {
 		if n != location.Column {
 			pieceMoves = append(pieceMoves, newPosition(location.Row, n))
 		}
@@ -56,5 +54,5 @@ func slideStraight(location Position) []Position {
 }
 
 func deletePiece(board BoardView, piece Piece, pos Position) {
-	piece.
+	piece, ok := board.PieceAt(pos)
 }

@@ -1,15 +1,15 @@
 package pieces
 
 type Queen struct {
-	IsWhite  bool
+	color          Color
 	Location Position
 	IsAlive  bool
 }
 
-func NewQueen(position Position, isWhite bool) *Queen {
+func NewQueen(position Position, color Color) *Queen {
 	return &Queen{
 		IsAlive:  true,
-		IsWhite:  isWhite,
+		color: color,
 		Location: position,
 	}
 }
@@ -23,6 +23,8 @@ func (q *Queen) Moves() []Position {
 	return queenMoves
 }
 
-func (q *Queen) IsKing() bool { return false }
+func (q *Queen) Position() Position {
+	return q.Location
+}
 
-func (q *Queen) CanCastle() bool { return false }
+func (q *Queen) getColor

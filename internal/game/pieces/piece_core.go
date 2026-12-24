@@ -2,7 +2,8 @@ package pieces
 
 type Piece interface {
 	Moves(BoardView) []Position
-	GetColor() bool
+	Position() Position
+	GetColor() Color
 }
 
 type BoardView interface {
@@ -23,6 +24,20 @@ type Move struct {
 
 type directions struct{ row, col int }
 
+type Color uint8
+
+const (
+	White Color = iota
+	Black
+)
+
+func (c Color) Opponent() Color {
+	if c == White {
+		return Black
+	}
+	return White
+}
+
 func newPosition(x, y int) Position {
 	return Position{
 		Row:    x,
@@ -35,21 +50,28 @@ var (
 	diagonalDirs = []directions{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}}
 )
 
-func slideDiagonal(location Position, board BoardView) []Position {
+func slideDiagonal(self Piece, board BoardView) []Position {
 	var pieceMoves []Position
-	for _, d := range straightDirs {
-		for _, n := range diagonalDirs {
-
+	for _, d := range diagonalDirs {
+		for n := 1 ; ; n++ {
+			pos := self.Position()
+			target := newPosition(pos.Row + (d.row*n), pos.Column + (d.col*n))
+			if !board.InBounds(target) { break; }
+			if board.InBounds(){
+				pieceMoves = append(pieceMoves, )
+			}
 		}
 	}
 	return pieceMoves
 }
 
-func slideStraight(self Piece, location Position, board BoardView) []Position {
+func slideStraight(self Piece, board BoardView) []Position {
 	var pieceMoves []Position
 	for _, d := range straightDirs {
-		for _, n := range diagonalDirs {
-
+		for _, n := range board.Size() {
+			if {
+				pieceMoves = append(pieceMoves, )
+			}
 		}
 	}
 	return pieceMoves

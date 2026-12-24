@@ -1,7 +1,7 @@
 package pieces
 
 type Pawn struct {
-	IsWhite          bool
+	Color            Color
 	Location         Position
 	IsAlive          bool
 	HasMove          bool
@@ -73,4 +73,12 @@ func (p *Pawn) enPassant(board BoardView, pawnMoves *[]Position, side string) bo
 		*pawnMoves = append(*pawnMoves, enPassantPos)
 	}
 	return true
+}
+
+func (p *Pawn) Position() Position {
+	return p.Location
+}
+
+func (p *Pawn) GetColor() Color {
+	return p.Color
 }

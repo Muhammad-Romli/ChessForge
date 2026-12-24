@@ -1,7 +1,7 @@
 package pieces
 
 type Knight struct {
-	IsWhite  bool
+	Color    Color
 	Location Position
 	IsAlive  bool
 }
@@ -31,4 +31,12 @@ func (k *Knight) Moves(board BoardView) []Position {
 		knightMoves = append(knightMoves, newCoordinate)
 	}
 	return knightMoves
+}
+
+func (k *Knight) Position() Position {
+	return k.Location
+}
+
+func (k *Knight) GetColor() Color {
+	return k.Color
 }

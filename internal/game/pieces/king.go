@@ -1,16 +1,16 @@
 package pieces
 
 type King struct {
-	IsWhite  bool
+	color    Color
 	Location Position
 	IsAlive  bool
 	HasMove  bool
 }
 
-func NewKing(position Position, isWhite bool) *King {
+func NewKing(position Position, color Color) *King {
 	return &King{
 		IsAlive:  true,
-		IsWhite:  isWhite,
+		color:    color,
 		Location: position,
 		HasMove:  false,
 	}
@@ -30,11 +30,19 @@ func (k *King) Moves(board BoardView) []Position {
 		if !board.InBounds(target) {
 			continue
 		}
-		if piece, occupied := board.PieceAt(target); occupied && piece.GetColor() == k.Color {
+		if piece, occupied := board.PieceAt(target); occupied && piece.GetColor() == k.color {
 			continue
 		}
 		moves = append(moves, target)
 	}
 
 	return moves
+}
+
+func (k *King) Position() Position {
+	return k.Location
+}
+
+func (k *King) Color() Color {
+	return k.color
 }

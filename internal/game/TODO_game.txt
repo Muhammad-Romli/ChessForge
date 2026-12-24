@@ -1,0 +1,45 @@
+CHESSFORGE TODO
+(Based on reading the files; not compiled.)
+
+1. UNFINISHED (fix first, in this order)
+[ ] King, Queen, Rook: replace "IsWhite bool" with "Color Color"
+[ ] NewPawn, Knight.SetUpPiece: still set IsWhite, which those structs no longer have
+[ ] Piece interface and Pawn.GetColor: return Color, not bool
+[ ] King, Queen, Rook: add GetColor()
+[ ] slideStraight, slideDiagonal: half-written; merge into slide(self, board, dirs)
+[ ] Queen.Moves, Rook.Moves: take "board BoardView" and pass self to slide
+[ ] Board: add Size(), or remove it from BoardView (not needed for sliding)
+[ ] bishop.go: empty
+[ ] Board: add Place and Move (nothing can put a piece on the board yet)
+
+2. BUGS
+[ ] Pawn: forward moves ignore blocking pieces, including the jumped square
+[ ] Pawn: black moves in the same direction as white
+[ ] Pawn: captures and en passant don't check the enemy's color
+[ ] Pawn: KillMove sets HasMove just by listing a capture
+[ ] Knight: can land on its own pieces
+[ ] HasMove, RecentDoubleStep: update them in Board.Move
+
+3. CLEANUP AND DRY
+[ ] Embed a shared struct:
+
+    type base struct {
+        Color    Color
+        Location Position
+    }
+
+    func (b *base) GetColor() Color    { return b.Color }
+    func (b *base) Position() Position { return b.Location }
+
+[ ] Share one offset loop between King and Knight, with the own-piece check
+[ ] Pawn: replace "right"/"left" branches with a loop over -1, 1
+[ ] Remove IsAlive if captured pieces are deleted from the map
+[ ] Rename directions -> direction, HasMove -> HasMoved
+[ ] Check axes: pawns advance along Column, so Column is acting as the rank
+
+4. LATER
+[ ] Check, checkmate, stalemate
+[ ] Castling (Rook will need HasMoved) and promotion
+[ ] Table-driven tests for each piece
+
+Next step: get section 1 compiling with "go build ./...", then write tests while fixing section 2.

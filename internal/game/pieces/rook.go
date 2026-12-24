@@ -1,15 +1,15 @@
 package pieces
 
 type Rook struct {
-	IsWhite  bool
+	color    Color
 	Location Position
 	IsAlive  bool
 }
 
-func NewRook(position Position, isWhite bool) *Rook {
+func NewRook(position Position, color Color) *Rook {
 	return &Rook{
 		IsAlive:  true,
-		IsWhite:  isWhite,
+		color:    color,
 		Location: position,
 	}
 }
@@ -21,6 +21,10 @@ func (r *Rook) Moves() []Position {
 	return RookMoves
 }
 
-func (r *Rook) IsKing() bool { return false }
+func (r *Rook) Position() Position {
+	return r.Location
+}
 
-func (r *Rook) CanCastle() bool { return false }
+func (r *Rook) Color() Color {
+	return r.color
+}

@@ -2,14 +2,13 @@ CHESSFORGE TODO
 (Based on reading the files; not compiled.)
 
 1. UNFINISHED (fix first, in this order)
-[ ] King, Queen, Rook: replace "IsWhite bool" with "Color Color"
-[ ] NewPawn, Knight.SetUpPiece: still set IsWhite, which those structs no longer have
-[ ] Piece interface and Pawn.GetColor: return Color, not bool
-[ ] King, Queen, Rook: add GetColor()
-[ ] slideStraight, slideDiagonal: half-written; merge into slide(self, board, dirs)
-[ ] Queen.Moves, Rook.Moves: take "board BoardView" and pass self to slide
-[ ] Board: add Size(), or remove it from BoardView (not needed for sliding)
-[ ] bishop.go: empty
+[O] King, Queen, Rook: replace "IsWhite bool" with "Color Color"
+[O] NewPawn, Knight.SetUpPiece: still set IsWhite, which those structs no longer have
+[O] Piece interface and Pawn.GetColor: return Color, not bool
+[O] King, Queen, Rook: add GetColor()
+[O] slideStraight, slideDiagonal: half-written; merge into slide(self, board, dirs)
+[O] Queen.Moves, Rook.Moves: take "board BoardView" and pass self to slide
+[O] bishop.go: empty
 [ ] Board: add Place and Move (nothing can put a piece on the board yet)
 
 2. BUGS

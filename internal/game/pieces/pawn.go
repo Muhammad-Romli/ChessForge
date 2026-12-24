@@ -18,61 +18,55 @@ func NewPawn(position Position, color Color) *Pawn {
 	}
 }
 
+func (p *Pawn) direction() int {
+	if p.color == White {
+		return 1
+	}
+	return -1
+}
+
 func (p *Pawn) PossibleMoves(board BoardView) []Position {
-	var pawnMoves []Position
-	row := p.Location.Row
-	column := p.Location.Column
-	if board.InBounds(NewPosition(row, column+1)) { // I don't know if this necessary, because supposedly the pawn would promote at this point
-		pawnMoves = append(pawnMoves, NewPosition(row, column+1))
-	}
-	if !p.HasMove && board.InBounds(NewPosition(row, column+2)) {
-		pawnMoves = append(pawnMoves, NewPosition(row, column+2))
-	}
-	p.KillMove(board, &pawnMoves, "right")
-	p.KillMove(board, &pawnMoves, "left")
-	p.enPassant(board, &pawnMoves, "right")
-	p.enPassant(board, &pawnMoves, "left")
-	return pawnMoves
-}
+	var moves []Position
+	row, col := p.Location.Row, p.Location.Column
+	dir := p.direction()
 
-func (p *Pawn) KillMove(board BoardView, pawnMoves *[]Position, side string) bool {
-	enemyPos := Position{}
-	if side == "right" {
-		enemyPos = NewPosition(p.Location.Row+1, p.Location.Column+1)
+	isEmpty := func(pos Position) bool {
+		if !board.InBounds(pos) {
+			return false
+		}
+		_, occupied := board.PieceAt(pos)
+		return !occupied
 	}
-	if side == "left" {
-		enemyPos = NewPosition(p.Location.Row-1, p.Location.Column+1)
-	}
-	_, validAttackingMove := board.PieceAt(enemyPos)
-	if !validAttackingMove {
-		return false
-	}
-	*pawnMoves = append(*pawnMoves, enemyPos)
-	p.HasMove = true
-	return true
-}
 
-func (p *Pawn) enPassant(board BoardView, pawnMoves *[]Position, side string) bool {
-	enemyPos := Position{}
-	if side == "right" {
-		enemyPos = NewPosition(p.Location.Row+1, p.Location.Column)
+	// Forward moves
+	if one := NewPosition(row, col+dir); isEmpty(one) {
+		moves = append(moves, one)
+		if two := NewPosition(row, col+2*dir); !p.HasMove && isEmpty(two) {
+			moves = append(moves, two)
+		}
 	}
-	if side == "left" {
-		enemyPos = NewPosition(p.Location.Row-1, p.Location.Column)
+
+	// Captures and en passant
+	for _, side := range []int{-1, 1} {
+		target := NewPosition(row+side, col+dir)
+		if !board.InBounds(target) {
+			continue
+		}
+
+		if piece, occupied := board.PieceAt(target); occupied {
+			if piece.Color() != p.color {
+				moves = append(moves, target)
+			}
+			continue
+		}
+
+		neighbor, _ := board.PieceAt(NewPosition(row+side, col))
+		if enemy, ok := neighbor.(*Pawn); ok && enemy.color != p.color && enemy.RecentDoubleStep {
+			moves = append(moves, target)
+		}
 	}
-	piece, ok := board.PieceAt(enemyPos)
-	if !ok {
-		return false
-	}
-	enemyPawn, ok := piece.(*Pawn)
-	if !ok {
-		return false
-	}
-	if enemyPawn.RecentDoubleStep {
-		enPassantPos := NewPosition(enemyPos.Row, enemyPos.Column+1)
-		*pawnMoves = append(*pawnMoves, enPassantPos)
-	}
-	return true
+
+	return moves
 }
 
 func (p *Pawn) Position() Position {

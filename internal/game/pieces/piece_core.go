@@ -1,9 +1,9 @@
 package pieces
 
 type Piece interface {
-	Moves(BoardView) []Position
+	PossibleMoves(BoardView) []Position
 	Position() Position
-	GetColor() Color
+	Color() Color
 }
 
 type BoardView interface {
@@ -24,6 +24,11 @@ type Move struct {
 
 type directions struct{ row, col int }
 
+var (
+	straightDirs = []directions{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+	diagonalDirs = []directions{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}}
+)
+
 type Color uint8
 
 const (
@@ -38,41 +43,57 @@ func (c Color) Opponent() Color {
 	return White
 }
 
-func newPosition(x, y int) Position {
+func NewPosition(x, y int) Position {
 	return Position{
 		Row:    x,
 		Column: y,
 	}
 }
 
-var (
-	straightDirs = []directions{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
-	diagonalDirs = []directions{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}}
-)
-
 func slideDiagonal(self Piece, board BoardView) []Position {
-	var pieceMoves []Position
+	var moves []Position
 	for _, d := range diagonalDirs {
-		for n := 1 ; ; n++ {
+		for n := 1; ; n++ {
 			pos := self.Position()
-			target := newPosition(pos.Row + (d.row*n), pos.Column + (d.col*n))
-			if !board.InBounds(target) { break; }
-			if board.InBounds(){
-				pieceMoves = append(pieceMoves, )
+			target := NewPosition(pos.Row+(d.row*n), pos.Column+(d.col*n))
+			if !board.InBounds(target) {
+				break
 			}
+			piece, occupied := board.PieceAt(target)
+			if !occupied {
+				moves = append(moves, target)
+				continue
+			}
+			if piece.Color() == self.Color().Opponent() {
+				moves = append(moves, target)
+				continue
+			}
+			break
 		}
 	}
-	return pieceMoves
+	return moves
 }
 
 func slideStraight(self Piece, board BoardView) []Position {
-	var pieceMoves []Position
+	var moves []Position
 	for _, d := range straightDirs {
-		for _, n := range board.Size() {
-			if {
-				pieceMoves = append(pieceMoves, )
+		for n := 1; ; n++ {
+			pos := self.Position()
+			target := NewPosition(pos.Row+(d.row*n), pos.Column+(d.col*n))
+			if !board.InBounds(target) {
+				break
 			}
+			piece, occupied := board.PieceAt(target)
+			if !occupied {
+				moves = append(moves, target)
+				continue
+			}
+			if piece.Color() == self.Color().Opponent() {
+				moves = append(moves, target)
+				continue
+			}
+			break
 		}
 	}
-	return pieceMoves
+	return moves
 }

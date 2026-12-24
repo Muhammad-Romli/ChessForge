@@ -1,32 +1,32 @@
 package pieces
 
 type Pawn struct {
-	Color            Color
+	color            Color
 	Location         Position
 	IsAlive          bool
 	HasMove          bool
 	RecentDoubleStep bool
 }
 
-func NewPawn(position Position, isWhite bool) *Pawn {
+func NewPawn(position Position, color Color) *Pawn {
 	return &Pawn{
 		IsAlive:          true,
-		IsWhite:          isWhite,
+		color:            color,
 		Location:         position,
 		HasMove:          false,
 		RecentDoubleStep: false,
 	}
 }
 
-func (p *Pawn) Moves(board BoardView) []Position {
+func (p *Pawn) PossibleMoves(board BoardView) []Position {
 	var pawnMoves []Position
 	row := p.Location.Row
 	column := p.Location.Column
-	if board.InBounds(newPosition(row, column+1)) { // I don't know if this necessary, because supposedly the pawn would promote at this point
-		pawnMoves = append(pawnMoves, newPosition(row, column+1))
+	if board.InBounds(NewPosition(row, column+1)) { // I don't know if this necessary, because supposedly the pawn would promote at this point
+		pawnMoves = append(pawnMoves, NewPosition(row, column+1))
 	}
-	if !p.HasMove && board.InBounds(newPosition(row, column+2)) {
-		pawnMoves = append(pawnMoves, newPosition(row, column+2))
+	if !p.HasMove && board.InBounds(NewPosition(row, column+2)) {
+		pawnMoves = append(pawnMoves, NewPosition(row, column+2))
 	}
 	p.KillMove(board, &pawnMoves, "right")
 	p.KillMove(board, &pawnMoves, "left")
@@ -38,10 +38,10 @@ func (p *Pawn) Moves(board BoardView) []Position {
 func (p *Pawn) KillMove(board BoardView, pawnMoves *[]Position, side string) bool {
 	enemyPos := Position{}
 	if side == "right" {
-		enemyPos = newPosition(p.Location.Row+1, p.Location.Column+1)
+		enemyPos = NewPosition(p.Location.Row+1, p.Location.Column+1)
 	}
 	if side == "left" {
-		enemyPos = newPosition(p.Location.Row-1, p.Location.Column+1)
+		enemyPos = NewPosition(p.Location.Row-1, p.Location.Column+1)
 	}
 	_, validAttackingMove := board.PieceAt(enemyPos)
 	if !validAttackingMove {
@@ -55,10 +55,10 @@ func (p *Pawn) KillMove(board BoardView, pawnMoves *[]Position, side string) boo
 func (p *Pawn) enPassant(board BoardView, pawnMoves *[]Position, side string) bool {
 	enemyPos := Position{}
 	if side == "right" {
-		enemyPos = newPosition(p.Location.Row+1, p.Location.Column)
+		enemyPos = NewPosition(p.Location.Row+1, p.Location.Column)
 	}
 	if side == "left" {
-		enemyPos = newPosition(p.Location.Row-1, p.Location.Column)
+		enemyPos = NewPosition(p.Location.Row-1, p.Location.Column)
 	}
 	piece, ok := board.PieceAt(enemyPos)
 	if !ok {
@@ -69,7 +69,7 @@ func (p *Pawn) enPassant(board BoardView, pawnMoves *[]Position, side string) bo
 		return false
 	}
 	if enemyPawn.RecentDoubleStep {
-		enPassantPos := newPosition(enemyPos.Row, enemyPos.Column+1)
+		enPassantPos := NewPosition(enemyPos.Row, enemyPos.Column+1)
 		*pawnMoves = append(*pawnMoves, enPassantPos)
 	}
 	return true
@@ -79,6 +79,6 @@ func (p *Pawn) Position() Position {
 	return p.Location
 }
 
-func (p *Pawn) GetColor() Color {
-	return p.Color
+func (p *Pawn) Color() Color {
+	return p.color
 }

@@ -14,11 +14,8 @@ func NewRook(position Position, color Color) *Rook {
 	}
 }
 
-func (r *Rook) Moves() []Position {
-	var RookMoves []Position
-	straightMove := slideStraight(r.Location)
-	RookMoves = append(RookMoves, straightMove...)
-	return RookMoves
+func (r *Rook) PossibleMoves(board BoardView) []Position {
+	return slideStraight(r, board)
 }
 
 func (r *Rook) Position() Position {

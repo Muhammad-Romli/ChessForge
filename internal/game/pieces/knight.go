@@ -1,9 +1,8 @@
 package pieces
 
 type Knight struct {
-	Color    Color
+	color    Color
 	Location Position
-	IsAlive  bool
 }
 
 var knightOffsets = []Position{
@@ -13,18 +12,19 @@ var knightOffsets = []Position{
 	{Row: -2, Column: 1}, {Row: -1, Column: 2},
 }
 
-func (k *Knight) SetUpPiece(position Position, isWhite bool) {
-	k.IsAlive = true
-	k.IsWhite = isWhite
-	k.Location = position
+func NewKnight(position Position, color Color) *Knight {
+	return &Knight{
+		color:    color,
+		Location: position,
+	}
 }
 
-func (k *Knight) Moves(board BoardView) []Position {
+func (k *Knight) PossibleMoves(board BoardView) []Position {
 	var knightMoves []Position
 	for _, move := range knightOffsets {
 		newX := k.Location.Row + move.Row
 		newY := k.Location.Column + move.Column
-		newCoordinate := newPosition(newX, newY)
+		newCoordinate := NewPosition(newX, newY)
 		if !board.InBounds(newCoordinate) {
 			continue
 		}
@@ -37,6 +37,6 @@ func (k *Knight) Position() Position {
 	return k.Location
 }
 
-func (k *Knight) GetColor() Color {
-	return k.Color
+func (k *Knight) Color() Color {
+	return k.color
 }

@@ -26,16 +26,15 @@ func (k *King) Moves(board BoardView) []Position {
 	moves := make([]Position, 0, len(kingOffsets))
 
 	for _, o := range kingOffsets {
-		target := newPosition(k.Location.Row+o.row, k.Location.Column+o.col)
+		target := NewPosition(k.Location.Row+o.row, k.Location.Column+o.col)
 		if !board.InBounds(target) {
 			continue
 		}
-		if piece, occupied := board.PieceAt(target); occupied && piece.GetColor() == k.color {
+		if piece, occupied := board.PieceAt(target); occupied && piece.Color() == k.color {
 			continue
 		}
 		moves = append(moves, target)
 	}
-
 	return moves
 }
 

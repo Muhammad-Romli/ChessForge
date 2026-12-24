@@ -32,7 +32,3 @@ func (k *Knight) Moves(board BoardView) []Position {
 	}
 	return knightMoves
 }
-
-func (k *Knight) IsKing() bool { return false }
-
-func (k *Knight) CanCastle() bool { return false }

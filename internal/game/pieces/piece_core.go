@@ -1,13 +1,12 @@
 package pieces
 
 type Piece interface {
-	Moves() []Position
-	IsKing() bool
-	CanCastle() bool
+	Moves(BoardView) []Position
+	GetColor() bool
 }
 
 type BoardView interface {
-	InBounds(p Position) bool
+	InBounds(Position) bool
 	PieceAt(p Position) (Piece, bool)
 	Size() int
 }
@@ -22,6 +21,8 @@ type Move struct {
 	IsCapturing bool
 }
 
+type directions struct{ row, col int }
+
 func newPosition(x, y int) Position {
 	return Position{
 		Row:    x,
@@ -29,30 +30,27 @@ func newPosition(x, y int) Position {
 	}
 }
 
+var (
+	straightDirs = []directions{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+	diagonalDirs = []directions{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}}
+)
+
 func slideDiagonal(location Position, board BoardView) []Position {
 	var pieceMoves []Position
-	for n := range board.Size() {
-		pieceMoves = append(pieceMoves, newPosition(location.Row-n, location.Column-n))
-		pieceMoves = append(pieceMoves, newPosition(location.Row-n, location.Column+n))
-		pieceMoves = append(pieceMoves, newPosition(location.Row+n, location.Column-n))
-		pieceMoves = append(pieceMoves, newPosition(location.Row+n, location.Column+n))
+	for _, d := range straightDirs {
+		for _, n := range diagonalDirs {
+
+		}
 	}
 	return pieceMoves
 }
 
-func slideStraight(location Position, board BoardView) []Position {
+func slideStraight(self Piece, location Position, board BoardView) []Position {
 	var pieceMoves []Position
-	for n := range board.Size() {
-		if n != location.Column {
-			pieceMoves = append(pieceMoves, newPosition(location.Row, n))
-		}
-		if n != location.Row {
-			pieceMoves = append(pieceMoves, newPosition(n, location.Column))
+	for _, d := range straightDirs {
+		for _, n := range diagonalDirs {
+
 		}
 	}
 	return pieceMoves
-}
-
-func deletePiece(board BoardView, piece Piece, pos Position) {
-	piece, ok := board.PieceAt(pos)
 }

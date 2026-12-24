@@ -22,55 +22,55 @@ func (p *Pawn) Moves(board BoardView) []Position {
 	var pawnMoves []Position
 	row := p.Location.Row
 	column := p.Location.Column
-	if board.InBounds(newCoordinate(row, column+1)) { // I don't know if this necessary, because supposedly the pawn would promote at this point
+	if board.InBounds(newPosition(row, column+1)) { // I don't know if this necessary, because supposedly the pawn would promote at this point
 		pawnMoves = append(pawnMoves, newPosition(row, column+1))
 	}
-
+	if !p.HasMove && board.InBounds(newPosition(row, column+2)) {
+		pawnMoves = append(pawnMoves, newPosition(row, column+2))
+	}
+	p.KillMove(board, &pawnMoves, "right")
+	p.KillMove(board, &pawnMoves, "left")
+	p.enPassant(board, &pawnMoves, "right")
+	p.enPassant(board, &pawnMoves, "left")
 	return pawnMoves
 }
 
-func (p *Pawn) enPassant(board BoardView, selfPosition Position, pawnMoves []Position, side string) bool {
+func (p *Pawn) KillMove(board BoardView, pawnMoves *[]Position, side string) bool {
 	enemyPos := Position{}
 	if side == "right" {
-		enemyPos = newPosition(selfPosition.Row+1, selfPosition.Column)
+		enemyPos = newPosition(p.Location.Row+1, p.Location.Column+1)
 	}
 	if side == "left" {
-		enemyPos = newPosition(selfPosition.Row-1, selfPosition.Column)
+		enemyPos = newPosition(p.Location.Row-1, p.Location.Column+1)
 	}
 	_, validAttackingMove := board.PieceAt(enemyPos)
-	if validAttackingMove {
-		pawnMoves = append(pawnMoves, validAttackingMove)
+	if !validAttackingMove {
+		return false
 	}
+	*pawnMoves = append(*pawnMoves, enemyPos)
 	p.HasMove = true
-}
-
-func (p *Pawn) enPassant(board BoardView, selfPosition Position, pawnMoves []Position, side string) bool {
-	enemyPos := Position{}
-	if side == "right" {
-		enemyPos = newPosition(selfPosition.Row+1, selfPosition.Column)
-	}
-	if side == "left" {
-		enemyPos = newPosition(selfPosition.Row-1, selfPosition.Column)
-	}
-	piece, ok := board.PieceAt(enemyPos)
-	if !ok { return false }
-	pawn, ok := piece.(Pawn)
-	if !ok { return false }
-	if pawn.RecentDoubleStep {
-		if side == "right" {
-			pawnMoves = append(pawnMoves+1, selfPosition.Column+1)
-		}
-		if side == "left" {
-			pawnMoves = append(pawnMoves-1, selfPosition.Column+1)
-		}
-		
-		
-	}
 	return true
 }
 
-func ()
-
-func (p *Pawn) IsKing() bool { return false }
-
-func (p *Pawn) CanCastle() bool { return false }
+func (p *Pawn) enPassant(board BoardView, pawnMoves *[]Position, side string) bool {
+	enemyPos := Position{}
+	if side == "right" {
+		enemyPos = newPosition(p.Location.Row+1, p.Location.Column)
+	}
+	if side == "left" {
+		enemyPos = newPosition(p.Location.Row-1, p.Location.Column)
+	}
+	piece, ok := board.PieceAt(enemyPos)
+	if !ok {
+		return false
+	}
+	enemyPawn, ok := piece.(*Pawn)
+	if !ok {
+		return false
+	}
+	if enemyPawn.RecentDoubleStep {
+		enPassantPos := newPosition(enemyPos.Row, enemyPos.Column+1)
+		*pawnMoves = append(*pawnMoves, enPassantPos)
+	}
+	return true
+}

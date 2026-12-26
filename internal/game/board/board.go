@@ -11,7 +11,6 @@ const DefaultBoardSize = 8
 
 func New(size int) *Board {
 	return &Board{
-		size:  size,
 		Grids: make(map[pieces.Position]pieces.Piece),
 	}
 }
@@ -34,4 +33,10 @@ func (b *Board) InBounds(p pieces.Position) bool {
 func (b *Board) PieceAt(pos pieces.Position) (pieces.Piece, bool) {
 	piece, ok := b.pieceAt[pos]
 	return piece, ok
+}
+
+func (b *Board) Move(self pieces.Piece, from pieces.Position, to pieces.Position) (bool, error) {
+	if {
+
+	}
 }

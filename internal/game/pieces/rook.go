@@ -1,17 +1,19 @@
 package pieces
 
 type Rook struct {
-	color    Color
-	Location Position
-	IsAlive  bool
-	Common   CommonPiece
+	IsAlive bool
+	HasMove bool
+	Common  CommonPiece
 }
 
 func NewRook(position Position, color Color) *Rook {
 	return &Rook{
-		IsAlive:  true,
-		color:    color,
-		Location: position,
+		IsAlive: true,
+		HasMove: false,
+		Common: CommonPiece{
+			position: position,
+			color:    color,
+		},
 	}
 }
 

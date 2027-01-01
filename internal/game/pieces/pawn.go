@@ -1,25 +1,26 @@
 package pieces
 
 type Pawn struct {
-	color            Color
-	Location         Position
 	IsAlive          bool
 	HasMove          bool
 	RecentDoubleStep bool
+	CommonPiece
 }
 
 func NewPawn(position Position, color Color) *Pawn {
 	return &Pawn{
 		IsAlive:          true,
-		color:            color,
-		Location:         position,
 		HasMove:          false,
 		RecentDoubleStep: false,
+		CommonPiece: CommonPiece{
+			position: position,
+			color:    color,
+		},
 	}
 }
 
 func (p *Pawn) direction() int {
-	if p.color == White {
+	if p.Common.color == White {
 		return 1
 	}
 	return -1
@@ -27,7 +28,7 @@ func (p *Pawn) direction() int {
 
 func (p *Pawn) PossibleMoves(board BoardView) []Position {
 	var moves []Position
-	row, col := p.Location.Row, p.Location.Column
+	row, col := p.Common.Position.Row, p.Common.Position.Column
 	dir := p.direction()
 
 	isEmpty := func(pos Position) bool {
@@ -54,25 +55,17 @@ func (p *Pawn) PossibleMoves(board BoardView) []Position {
 		}
 
 		if piece, occupied := board.PieceAt(target); occupied {
-			if piece.Color() != p.color {
+			if piece.Color() != p.Common.color {
 				moves = append(moves, target)
 			}
 			continue
 		}
 
 		neighbor, _ := board.PieceAt(NewPosition(row+side, col))
-		if enemy, ok := neighbor.(*Pawn); ok && enemy.color != p.color && enemy.RecentDoubleStep {
+		if enemy, ok := neighbor.(*Pawn); ok && enemy.Common.color != p.Common.color && enemy.RecentDoubleStep {
 			moves = append(moves, target)
 		}
 	}
 
 	return moves
-}
-
-func (p *Pawn) Position() Position {
-	return p.Location
-}
-
-func (p *Pawn) Color() Color {
-	return p.color
 }

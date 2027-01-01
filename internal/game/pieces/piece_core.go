@@ -6,27 +6,43 @@ import "fmt"
 type Piece interface {
 	PossibleMoves(BoardView) []Position
 	Color() Color
-	Position()
+	Position() Position
 	SetPiecePosition(Position) error
 }
 
 type CommonPiece struct {
-	Position Position
+	position Position
 	color    Color
 }
 
-func (c *CommonPiece) Color() Color {
-	return c.color
-}
+func (c *CommonPiece) Color() Color       { return c.color }
+func (c *CommonPiece) Position() Position { return c.position }
 
-func (c *CommonPiece) PiecePosition() Position {
-	return c.Position
+func describe(p Piece) string {
+	switch p.(type) {
+	case Queen:
+		return "queen"
+	case *Rook:
+		return "rook"
+	case *Knight:
+		return "knight"
+	case *King:
+		return "king"
+	case *Bishop:
+		return "bishop"
+	case *Pawn:
+		return "pawn"
+	default:
+		return "unknown"
+	}
 }
 
 func (c *CommonPiece) SetPiecePosition(pos Position, board BoardView) error {
 	if !board.InBounds(pos) {
 		return fmt.Errorf("")
 	}
+
+	return nil
 }
 
 type BoardView interface {

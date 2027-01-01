@@ -20,7 +20,7 @@ CHESSFORGE TODO
 [ ] HasMove, RecentDoubleStep: update them in Board.Move
 
 3. CLEANUP AND DRY
-[ ] Embed a shared struct:
+[O] Embed a shared struct:
 
     type base struct {
         Color    Color
@@ -29,7 +29,7 @@ CHESSFORGE TODO
 
     func (b *base) GetColor() Color    { return b.Color }
     func (b *base) Position() Position { return b.Location }
-
+[ ] remove piece position method
 [ ] Share one offset loop between King and Knight, with the own-piece check
 [ ] Pawn: replace "right"/"left" branches with a loop over -1, 1
 [ ] Remove IsAlive if captured pieces are deleted from the map

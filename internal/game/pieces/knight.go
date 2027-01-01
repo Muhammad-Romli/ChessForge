@@ -3,6 +3,7 @@ package pieces
 type Knight struct {
 	color    Color
 	Location Position
+	Common   CommonPiece
 }
 
 var knightOffsets = []Position{
@@ -16,6 +17,10 @@ func NewKnight(position Position, color Color) *Knight {
 	return &Knight{
 		color:    color,
 		Location: position,
+		Common: CommonPiece{
+			position: position,
+			color:    color,
+		},
 	}
 }
 
@@ -35,12 +40,4 @@ func (k *Knight) PossibleMoves(board BoardView) []Position {
 		knightMoves = append(knightMoves, newCoordinate)
 	}
 	return knightMoves
-}
-
-func (k *Knight) Position() Position {
-	return k.Location
-}
-
-func (k *Knight) Color() Color {
-	return k.color
 }

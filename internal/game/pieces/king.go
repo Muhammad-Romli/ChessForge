@@ -1,18 +1,19 @@
 package pieces
 
 type King struct {
-	color    Color
-	Location Position
-	IsAlive  bool
-	HasMove  bool
+	IsAlive bool
+	HasMove bool
+	CommonPiece
 }
 
 func NewKing(position Position, color Color) *King {
 	return &King{
-		IsAlive:  true,
-		color:    color,
-		Location: position,
-		HasMove:  false,
+		IsAlive: true,
+		HasMove: false,
+		CommonPiece: CommonPiece{
+			position: position,
+			color:    color,
+		},
 	}
 }
 
@@ -26,22 +27,14 @@ func (k *King) Moves(board BoardView) []Position {
 	moves := make([]Position, 0, len(kingOffsets))
 
 	for _, o := range kingOffsets {
-		target := NewPosition(k.Location.Row+o.row, k.Location.Column+o.col)
+		target := NewPosition(k.CommonPiece.Position.Row+o.row, k.CommonPiece.Position.Column+o.col)
 		if !board.InBounds(target) {
 			continue
 		}
-		if piece, occupied := board.PieceAt(target); occupied && piece.Color() == k.color {
+		if piece, occupied := board.PieceAt(target); occupied && piece.Color() == k.Cocolor {
 			continue
 		}
 		moves = append(moves, target)
 	}
 	return moves
-}
-
-func (k *King) Position() Position {
-	return k.Location
-}
-
-func (k *King) Color() Color {
-	return k.color
 }

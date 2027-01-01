@@ -28,6 +28,10 @@ func (k *Knight) PossibleMoves(board BoardView) []Position {
 		if !board.InBounds(newCoordinate) {
 			continue
 		}
+		target, occupied := board.PieceAt(newCoordinate)
+		if occupied && target.Color() == k.color {
+			continue
+		}
 		knightMoves = append(knightMoves, newCoordinate)
 	}
 	return knightMoves

@@ -1,9 +1,32 @@
 package pieces
 
+import "fmt"
+
+// TYPE:
 type Piece interface {
 	PossibleMoves(BoardView) []Position
-	Position() Position
 	Color() Color
+	Position()
+	SetPiecePosition(Position) error
+}
+
+type CommonPiece struct {
+	Position Position
+	color    Color
+}
+
+func (c *CommonPiece) Color() Color {
+	return c.color
+}
+
+func (c *CommonPiece) PiecePosition() Position {
+	return c.Position
+}
+
+func (c *CommonPiece) SetPiecePosition(pos Position, board BoardView) error {
+	if !board.InBounds(pos) {
+		return fmt.Errorf("")
+	}
 }
 
 type BoardView interface {
@@ -29,6 +52,7 @@ var (
 	diagonalDirs = []directions{{1, 1}, {-1, 1}, {1, -1}, {-1, -1}}
 )
 
+// Color:
 type Color uint8
 
 const (
@@ -43,6 +67,7 @@ func (c Color) Opponent() Color {
 	return White
 }
 
+// Core Functions:
 func NewPosition(x, y int) Position {
 	return Position{
 		Row:    x,

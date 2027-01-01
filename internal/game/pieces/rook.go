@@ -4,6 +4,7 @@ type Rook struct {
 	color    Color
 	Location Position
 	IsAlive  bool
+	Common   CommonPiece
 }
 
 func NewRook(position Position, color Color) *Rook {
@@ -16,12 +17,4 @@ func NewRook(position Position, color Color) *Rook {
 
 func (r *Rook) PossibleMoves(board BoardView) []Position {
 	return slideStraight(r, board)
-}
-
-func (r *Rook) Position() Position {
-	return r.Location
-}
-
-func (r *Rook) Color() Color {
-	return r.color
 }

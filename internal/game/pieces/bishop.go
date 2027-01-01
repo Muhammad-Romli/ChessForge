@@ -15,11 +15,3 @@ func NewBishop(position Position, color Color) *Bishop {
 func (b *Bishop) PossibleMoves(board BoardView) []Position {
 	return slideDiagonal(b, board)
 }
-
-func (b *Bishop) Position() Position {
-	return b.Location
-}
-
-func (b *Bishop) Color() Color {
-	return b.color
-}

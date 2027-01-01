@@ -1,6 +1,11 @@
 package board
 
-import "github.com/Muhammad-Romli/ChessForge/internal/game/pieces"
+import (
+	"fmt"
+	"slices"
+
+	"github.com/Muhammad-Romli/ChessForge/internal/game/pieces"
+)
 
 type Board struct {
 	size  int
@@ -31,12 +36,36 @@ func (b *Board) InBounds(p pieces.Position) bool {
 }
 
 func (b *Board) PieceAt(pos pieces.Position) (pieces.Piece, bool) {
-	piece, ok := b.pieceAt[pos]
+	piece, ok := b.Grids[pos]
 	return piece, ok
 }
 
-func (b *Board) Move(self pieces.Piece, from pieces.Position, to pieces.Position) (bool, error) {
-	if {
+func (b *Board) Move(from, to pieces.Position) error {
 
+	self, ok := b.PieceAt(from)
+	if !ok {
+		return fmt.Errorf("no piece at %v", from)
 	}
+	// covers bounds, own color and movement rules
+	if !slices.Contains(self.PossibleMoves(b), to) {
+		return fmt.Errorf("illegal move from %v to %v", from, to)
+	}
+
+	// Safety net: PossibleMoves should already exclude these.
+	// Kept here in case a piece's implementation forgets.
+	if !b.InBounds(to) {
+		return fmt.Errorf("%v is outside the board", to)
+	}
+	if target, ok := b.PieceAt(to); ok && target.Color() == self.Color() {
+		return fmt.Errorf("%v is occupied by your own piece", to)
+	}
+
+	delete(b.Grids, from)
+	b.Grids[to] = self
+	self.SetPosition(to)
+	return nil
+}
+
+func (b *Board) Size() int {
+	return b.size
 }

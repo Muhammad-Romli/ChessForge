@@ -3,14 +3,14 @@ package pieces
 type Bishop struct {
 	color    Color
 	Location Position
-	Common   CommonPiece
+	CommonPiece
 }
 
 func NewBishop(position Position, color Color) *Bishop {
 	return &Bishop{
 		color:    color,
 		Location: position,
-		Common: CommonPiece{
+		CommonPiece: CommonPiece{
 			position: position,
 			color:    color,
 		},

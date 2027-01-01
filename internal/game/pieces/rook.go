@@ -3,14 +3,14 @@ package pieces
 type Rook struct {
 	IsAlive bool
 	HasMove bool
-	Common  CommonPiece
+	CommonPiece
 }
 
 func NewRook(position Position, color Color) *Rook {
 	return &Rook{
 		IsAlive: true,
 		HasMove: false,
-		Common: CommonPiece{
+		CommonPiece: CommonPiece{
 			position: position,
 			color:    color,
 		},

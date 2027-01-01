@@ -20,7 +20,7 @@ func NewPawn(position Position, color Color) *Pawn {
 }
 
 func (p *Pawn) direction() int {
-	if p.Common.color == White {
+	if p.CommonPiece.color == White {
 		return 1
 	}
 	return -1
@@ -28,7 +28,7 @@ func (p *Pawn) direction() int {
 
 func (p *Pawn) PossibleMoves(board BoardView) []Position {
 	var moves []Position
-	row, col := p.Common.Position.Row, p.Common.Position.Column
+	row, col := p.CommonPiece.position.Row, p.CommonPiece.position.Column
 	dir := p.direction()
 
 	isEmpty := func(pos Position) bool {
@@ -55,14 +55,14 @@ func (p *Pawn) PossibleMoves(board BoardView) []Position {
 		}
 
 		if piece, occupied := board.PieceAt(target); occupied {
-			if piece.Color() != p.Common.color {
+			if piece.Color() != p.CommonPiece.color {
 				moves = append(moves, target)
 			}
 			continue
 		}
 
 		neighbor, _ := board.PieceAt(NewPosition(row+side, col))
-		if enemy, ok := neighbor.(*Pawn); ok && enemy.Common.color != p.Common.color && enemy.RecentDoubleStep {
+		if enemy, ok := neighbor.(*Pawn); ok && enemy.CommonPiece.color != p.CommonPiece.color && enemy.RecentDoubleStep {
 			moves = append(moves, target)
 		}
 	}

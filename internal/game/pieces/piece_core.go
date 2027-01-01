@@ -7,7 +7,7 @@ type Piece interface {
 	PossibleMoves(BoardView) []Position
 	Color() Color
 	Position() Position
-	SetPiecePosition(Position) error
+	SetPiecePosition(Position, BoardView) error
 }
 
 type CommonPiece struct {
@@ -17,10 +17,22 @@ type CommonPiece struct {
 
 func (c *CommonPiece) Color() Color       { return c.color }
 func (c *CommonPiece) Position() Position { return c.position }
+func (c *CommonPiece) SetPiecePosition(pos Position, board BoardView) error {
+	if !board.InBounds(pos) {
+		self, ok := board.PieceAt(pos)
+		if !ok {
+			return fmt.Errorf("Undefined pieces type")
+		}
+		stringSelf := describe(self)
+		return fmt.Errorf("%s is placed out of bounds", stringSelf)
+	}
+	c.position = pos
+	return nil
+}
 
 func describe(p Piece) string {
 	switch p.(type) {
-	case Queen:
+	case *Queen:
 		return "queen"
 	case *Rook:
 		return "rook"
@@ -35,14 +47,6 @@ func describe(p Piece) string {
 	default:
 		return "unknown"
 	}
-}
-
-func (c *CommonPiece) SetPiecePosition(pos Position, board BoardView) error {
-	if !board.InBounds(pos) {
-		return fmt.Errorf("")
-	}
-
-	return nil
 }
 
 type BoardView interface {

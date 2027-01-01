@@ -23,15 +23,15 @@ var kingOffsets = [8]struct{ row, col int }{
 	{1, -1}, {1, 0}, {1, 1},
 }
 
-func (k *King) Moves(board BoardView) []Position {
+func (k *King) PossibleMoves(board BoardView) []Position {
 	moves := make([]Position, 0, len(kingOffsets))
 
 	for _, o := range kingOffsets {
-		target := NewPosition(k.CommonPiece.Position.Row+o.row, k.CommonPiece.Position.Column+o.col)
+		target := NewPosition(k.position.Row+o.row, k.CommonPiece.position.Column+o.col)
 		if !board.InBounds(target) {
 			continue
 		}
-		if piece, occupied := board.PieceAt(target); occupied && piece.Color() == k.Cocolor {
+		if piece, occupied := board.PieceAt(target); occupied && piece.Color() == k.color {
 			continue
 		}
 		moves = append(moves, target)

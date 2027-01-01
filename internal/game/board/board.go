@@ -62,7 +62,7 @@ func (b *Board) Move(from, to pieces.Position) error {
 
 	delete(b.Grids, from)
 	b.Grids[to] = self
-	self.SetPosition(to)
+	self.SetPiecePosition(to, b)
 	return nil
 }
 

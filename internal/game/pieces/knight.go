@@ -3,7 +3,7 @@ package pieces
 type Knight struct {
 	color    Color
 	Location Position
-	Common   CommonPiece
+	CommonPiece
 }
 
 var knightOffsets = []Position{
@@ -17,7 +17,7 @@ func NewKnight(position Position, color Color) *Knight {
 	return &Knight{
 		color:    color,
 		Location: position,
-		Common: CommonPiece{
+		CommonPiece: CommonPiece{
 			position: position,
 			color:    color,
 		},

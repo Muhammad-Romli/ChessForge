@@ -27,7 +27,29 @@ func (b *Board) SetUpBoard() {
 		b.Grids[whitePos] = pieces.NewPawn(whitePos, pieces.White)
 		b.Grids[blackPos] = pieces.NewPawn(blackPos, pieces.Black)
 	}
-
+	opposite := []int{0, 7}
+	for _, n := range opposite {
+		color := pieces.White
+		if n == 0 {
+			color = pieces.Black
+		}
+		rookPos1 := pieces.NewPosition(0, n)
+		rookPos2 := pieces.NewPosition(7, n)
+		knightPos1 := pieces.NewPosition(1, n)
+		knightPos2 := pieces.NewPosition(6, n)
+		bishopPos1 := pieces.NewPosition(2, n)
+		bishopPos2 := pieces.NewPosition(5, n)
+		queenPos := pieces.NewPosition(3, n)
+		kingPos := pieces.NewPosition(4, n)
+		b.Grids[rookPos1] = pieces.NewRook(rookPos1, color)
+		b.Grids[rookPos2] = pieces.NewRook(rookPos2, color)
+		b.Grids[knightPos1] = pieces.NewKnight(knightPos1, color)
+		b.Grids[knightPos2] = pieces.NewKnight(knightPos1, color)
+		b.Grids[bishopPos1] = pieces.NewBishop(bishopPos1, color)
+		b.Grids[bishopPos2] = pieces.NewBishop(bishopPos2, color)
+		b.Grids[queenPos] = pieces.NewKing(queenPos, color)
+		b.Grids[kingPos] = pieces.NewKing(kingPos, color)
+	}
 }
 
 // InBounds reports whether p is inside the board.
